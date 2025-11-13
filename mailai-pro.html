@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MailAI Pro - Automatisation Emails IA</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://js.stripe.com/v3/"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+    .hover-scale { transition: transform 0.3s ease; }
+    .hover-scale:hover { transform: scale(1.05); }
+    .page { display: none; }
+    .page.active { display: block; }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+    .float { animation: float 3s ease-in-out infinite; }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="bg-white shadow-sm sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 py-4">
+      <div class="flex justify-between items-center">
+        <div class="flex items-center gap-2 cursor-pointer" onclick="showPage('home')">
+          <div class="w-10 h-10 bg-gradient-to-br from-indigo-600 to-purple-600 rounded-xl flex items-center justify-center">
+            <span class="text-white font-bold text-xl">⚡</span>
+          </div>
+          <span class="text-2xl font-extrabold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">MailAI Pro</span>
+        </div>
+        
+        <div class="hidden md:flex items-center gap-8">
+          <a href="#features" onclick="showPage('home')" class="text-gray-600 hover:text-indigo-600 font-medium">Fonctionnalités</a>
+          <a href="#pricing" onclick="showPage('home')" class="text-gray-600 hover:text-indigo-600 font-medium">Tarifs</a>
+          <button onclick="showPage('signup')" class="px-6 py-2.5 bg-indigo-600 text-white rounded-lg font-semibold hover:bg-indigo-700 transition shadow-lg">
+            Essai Gratuit
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PAGE ACCUEIL -->
+  <div id="home" class="page active">
+    <!-- Hero -->
+    <section class="gradient-bg text-white py-20 px-6">
+      <div class="max-w-7xl mx-auto text-center">
+        <div class="inline-block px-4 py-2 bg-white/20 rounded-full text-sm font-semibold mb-6">
+          🚀 Nouveau : Intégration Gmail et Outlook
+        </div>
+        
+        <h1 class="text-5xl md:text-7xl font-black mb-6">
+          Automatisez vos emails<br/>
+          <span class="bg-white text-indigo-600 px-4 rounded-lg">avec l'IA</span>
+        </h1>
+        
+        <p class="text-xl md:text-2xl mb-10 text-indigo-100 max-w-3xl mx-auto">
+          L'IA lit vos emails, génère des réponses personnalisées, vous validez.<br/>
+          <span class="font-bold text-white">Économisez 15 heures par semaine.</span>
+        </p>
+        
+        <div class="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+          <button onclick="showPage('signup')" class="px-10 py-5 bg-white text-indigo-600 rounded-xl font-bold text-lg hover-scale shadow-2xl">
+            🚀 Démarrer l'essai gratuit
+          </button>
+          <button onclick="document.getElementById('demo').scrollIntoView({behavior:'smooth'})" class="px-10 py-5 bg-transparent border-2 border-white text-white rounded-xl font-bold text-lg hover-scale">
+            ▶️ Voir la démo
+          </button>
+        </div>
+        
+        <p class="text-indigo-200 text-sm">
+          ✓ 14 jours gratuits • ✓ Aucune carte requise • ✓ Annulation instantanée
+        </p>
+
+        <!-- Stats -->
+        <div class="grid grid-cols-3 gap-8 max-w-4xl mx-auto mt-16">
+          <div class="text-center">
+            <div class="text-5xl font-black">247</div>
+            <div class="text-indigo-200 text-sm">Emails/jour</div>
+          </div>
+          <div class="text-center">
+            <div class="text-5xl font-black">15h</div>
+            <div class="text-indigo-200 text-sm">Économisées/semaine</div>
+          </div>
+          <div class="text-center">
+            <div class="text-5xl font-black">94%</div>
+            <div class="text-indigo-200 text-sm">Satisfaction</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Problems -->
+    <section class="py-24 px-6 bg-gray-50">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-4xl md:text-5xl font-black text-center mb-16">Votre équipe perd un temps fou</h2>
+        
+        <div class="grid md:grid-cols-3 gap-8">
+          <div class="bg-white p-8 rounded-3xl shadow-xl">
+            <div class="text-6xl mb-6">😫</div>
+            <h3 class="text-2xl font-bold mb-4">Questions répétitives</h3>
+            <p class="text-gray-600 mb-6">"Quels sont vos horaires ?" "Un devis ?" Toujours les mêmes questions...</p>
+            <div class="text-red-600 font-semibold">💸 2h/jour perdues</div>
+          </div>
+          
+          <div class="bg-white p-8 rounded-3xl shadow-xl">
+            <div class="text-6xl mb-6">⏰</div>
+            <h3 class="text-2xl font-bold mb-4">Délais trop longs</h3>
+            <p class="text-gray-600 mb-6">Clients attendent 24-48h alors qu'ils veulent de l'instantané.</p>
+            <div class="text-red-600 font-semibold">📉 -30% conversion</div>
+          </div>
+          
+          <div class="bg-white p-8 rounded-3xl shadow-xl">
+            <div class="text-6xl mb-6">💸</div>
+            <h3 class="text-2xl font-bold mb-4">Coût énorme</h3>
+            <p class="text-gray-600 mb-6">3h/jour × 30€/h = 1800€/mois gaspillés sur du répétitif.</p>
+            <div class="text-red-600 font-semibold">💰 21 600€/an</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section id="features" class="py-24 px-6 bg-white">
+      <div class="max-w-7xl mx-auto">
+        <h2 class="text-4xl md:text-5xl font-black text-center mb-4">Comment ça marche ?</h2>
+        <p class="text-xl text-gray-600 text-center mb-20">3 étapes simples. Zéro formation.</p>
+
+        <div class="grid md:grid-cols-3 gap-12">
+          <div class="text-center">
+            <div class="relative mb-8">
+              <div class="w-24 h-24 bg-indigo-100 rounded-3xl flex items-center justify-center mx-auto float">
+                <span class="text-5xl">🔗</span>
+              </div>
+              <div class="absolute -top-2 -right-2 w-12 h-12 bg-indigo-600 text-white rounded-full flex items-center justify-center font-black text-xl">1</div>
+            </div>
+            <h3 class="text-2xl font-bold mb-4">Connectez</h3>
+            <p class="text-gray-600">Gmail, Outlook. Connexion sécurisée OAuth 2.0 en 10 secondes.</p>
+          </div>
+
+          <div class="text-center">
+            <div class="relative mb-8">
+              <div class="w-24 h-24 bg-purple-100 rounded-3xl flex items-center justify-center mx-auto float" style="animation-delay:0.5s">
+                <span class="text-5xl">🤖</span>
+              </div>
+              <div class="absolute -top-2 -right-2 w-12 h-12 bg-purple-600 text-white rounded-full flex items-center justify-center font-black text-xl">2</div>
+            </div>
+            <h3 class="text-2xl font-bold mb-4">L'IA travaille</h3>
+            <p class="text-gray-600">Claude AI lit, comprend et génère des réponses personnalisées 24/7.</p>
+          </div>
+
+          <div class="text-center">
+            <div class="relative mb-8">
+              <div class="w-24 h-24 bg-pink-100 rounded-3xl flex items-center justify-center mx-auto float" style="animation-delay:1s">
+                <span class="text-5xl">✅</span>
+              </div>
+              <div class="absolute -top-2 -right-2 w-12 h-12 bg-pink-600 text-white rounded-full flex items-center justify-center font-black text-xl">3</div>
+            </div>
+            <h3 class="text-2xl font-bold mb-4">Validez</h3>
+            <p class="text-gray-600">Relisez, modifiez si besoin, envoyez. Contrôle total.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Demo Video -->
+    <section id="demo" class="py-24 px-6 bg-gray-50">
+      <div class="max-w-5xl mx-auto text-center">
+        <h2 class="text-4xl font-black mb-8">Voyez MailAI Pro en action</h2>
+        <div class="bg-gradient-to-br from-indigo-600 to-purple-600 rounded-3xl p-2 shadow-2xl">
+          <div class="bg-gray-900 rounded-2xl aspect-video flex items-center justify-center">
+            <div class="text-center text-white">
+              <div class="text-6xl mb-4">▶️</div>
+              <p class="text-xl font-semibold">Démo interactive</p>
+              <p class="text-sm text-gray-400 mt-2">Cliquez pour voir l'IA en action</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="py-24 px-6 bg-white">
+      <div class="max-w-7xl mx-auto">
+        <h2 class="text-4xl md:text-5xl font-black text-center mb-4">Tarifs transparents</h2>
+        <p class="text-xl text-gray-600 text-center mb-16">Essai gratuit 14 jours. Sans engagement.</p>
+
+        <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          <!-- Starter -->
+          <div class="bg-white rounded-3xl shadow-xl p-8 border-2 border-gray-200">
+            <h3 class="text-2xl font-bold mb-2">Starter</h3>
+            <p class="text-gray-600 text-sm mb-6">Pour solopreneurs</p>
+            <div class="mb-6">
+              <span class="text-6xl font-black">79€</span>
+              <span class="text-gray-600">/mois</span>
+            </div>
+            
+            <ul class="space-y-3 mb-8 text-sm">
+              <li class="flex gap-2"><span class="text-green-600">✓</span> 500 emails/mois</li>
+              <li class="flex gap-2"><span class="text-green-600">✓</span> 1 boîte email</li>
+              <li class="flex gap-2"><span class="text-green-600">✓</span> Support email</li>
+              <li class="flex gap-2"><span class="text-green-600">✓</span> Réponses IA illimitées</li>
+            </ul>
+            
+            <button onclick="showPage('checkout', 'starter', 79)" class="w-full py-4 bg-gray-100 text-gray-800 rounded-xl font-bold hover:bg-gray-200 transition">
+              Commencer gratuitement
+            </button>
+          </div>
+
+          <!-- Business -->
+          <div class="bg-gradient-to-br from-indigo-600 to-purple-600 rounded-3xl shadow-2xl p-8 text-white transform scale-105">
+            <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-yellow-400 text-gray-900 px-6 py-2 rounded-full text-sm font-black">
+              ⭐ POPULAIRE
+            </div>
+            
+            <h3 class="text-2xl font-bold mb-2 mt-4">Business</h3>
+            <p class="text-indigo-100 text-sm mb-6">Pour PME</p>
+            <div class="mb-6">
+              <span class="text-6xl font-black">199€</span>
+              <span class="text-indigo-200">/mois</span>
+            </div>
+            
+            <ul class="space-y-3 mb-8 text-sm">
+              <li class="flex gap-2"><span>✓</span> 2000 emails/mois</li>
+              <li class="flex gap-2"><span>✓</span> 5 boîtes email</li>
+              <li class="flex gap-2"><span>✓</span> Support prioritaire</li>
+              <li class="flex gap-2"><span>✓</span> Intégrations CRM</li>
+              <li class="flex gap-2"><span>✓</span> Analytics avancés</li>
+            </ul>
+            
+            <button onclick="showPage('checkout', 'business', 199)" class="w-full py-4 bg-white text-indigo-600 rounded-xl font-black hover:bg-gray-50 transition">
+              Essayer gratuitement →
+            </button>
+          </div>
+
+          <!-- Enterprise -->
+          <div class="bg-white rounded-3xl shadow-xl p-8 border-2 border-gray-200">
+            <h3 class="text-2xl font-bold mb-2">Enterprise</h3>
+            <p class="text-gray-600 text-sm mb-6">Pour grandes équipes</p>
+            <div class="mb-6">
+              <span class="text-6xl font-black">499€</span>
+              <span class="text-gray-600">/mois</span>
+            </div>
+            
+            <ul class="space-y-3 mb-8 text-sm">
+              <li class="flex gap-2"><span class="text-purple-600">✓</span> Illimité</li>
+              <li class="flex gap-2"><span class="text-purple-600">✓</span> Boîtes illimitées</li>
+              <li class="flex gap-2"><span class="text-purple-600">✓</span> Support 24/7</li>
+              <li class="flex gap-2"><span class="text-purple-600">✓</span> Onboarding dédié</li>
+              <li class="flex gap-2"><span class="text-purple-600">✓</span> SLA garanti</li>
+            </ul>
+            
+            <button onclick="showPage('checkout', 'enterprise', 499)" class="w-full py-4 bg-purple-600 text-white rounded-xl font-bold hover:bg-purple-700 transition">
+              Nous contacter
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="gradient-bg text-white py-20 px-6">
+      <div class="max-w-4xl mx-auto text-center">
+        <h2 class="text-4xl md:text-5xl font-black mb-6">Prêt à économiser 15h/semaine ?</h2>
+        <p class="text-xl mb-8 text-indigo-100">Rejoignez les PME qui automatisent avec MailAI Pro</p>
+        <button onclick="showPage('signup')" class="px-12 py-5 bg-white text-indigo-600 rounded-xl font-bold text-xl hover-scale shadow-2xl">
+          Démarrer l'essai gratuit →
+        </button>
+        <p class="mt-6 text-indigo-200 text-sm">Sans carte bancaire • 14 jours gratuits • Annulation facile</p>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-12 px-6">
+      <div class="max-w-7xl mx-auto text-center">
+        <div class="text-2xl font-bold text-white mb-4">⚡ MailAI Pro</div>
+        <p class="mb-6">Automatisation d'emails par IA pour PME</p>
+        <div class="flex justify-center gap-8 text-sm">
+          <a href="#" class="hover:text-white">CGU</a>
+          <a href="#" class="hover:text-white">Confidentialité</a>
+          <a href="mailto:contact@mailai-pro.com" class="hover:text-white">Contact</a>
+        </div>
+        <p class="mt-6 text-sm">© 2024 MailAI Pro. Tous droits réservés.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- PAGE INSCRIPTION -->
+  <div id="signup" class="page">
+    <div class="min-h-screen gradient-bg py-12 px-6">
+      <div class="max-w-md mx-auto">
+        <div class="bg-white rounded-3xl shadow-2xl p-8">
+          <div class="text-center mb-8">
+            <div class="w-16 h-16 bg-gradient-to-br from-indigo-600 to-purple-600 rounded-xl flex items-center justify-center mx-auto mb-4">
+              <span class="text-white font-bold text-2xl">⚡</span>
+            </div>
+            <h2 class="text-3xl font-black mb-2">Créer votre compte</h2>
+            <p class="text-gray-600">Essai gratuit 14 jours • Sans carte bancaire</p>
+          </div>
+
+          <form onsubmit="handleSignup(event)" class="space-y-4">
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">Nom complet</label>
+              <input type="text" required class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:border-indigo-500 focus:outline-none" placeholder="Jean Dupont">
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">Email professionnel</label>
+              <input type="email" required class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:border-indigo-500 focus:outline-none" placeholder="jean@entreprise.fr">
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">Nom de l'entreprise</label>
+              <input type="text" required class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:border-indigo-500 focus:outline-none" placeholder="Mon Entreprise">
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">Mot de passe</label>
+              <input type="password" required class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:border-indigo-500 focus:outline-none" placeholder="Min. 8 caractères">
+            </div>
+
+            <div class="flex items-start gap-2">
+              <input type="checkbox" required class="mt-1">
+              <label class="text-sm text-gray-600">
+                J'accepte les <a href="#" class="text-indigo-600 underline">CGU</a> et la <a href="#" class="text-indigo-600 underline">politique de confidentialité</a>
+              </label>
+            </div>
+
+            <button type="submit" class="w-full py-4 bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-xl font-bold text-lg hover:shadow-xl transition">
+              Démarrer l'essai gratuit 🚀
+            </button>
+          </form>
+
+          <p class="text-center text-sm text-gray-600 mt-6">
+            Déjà un compte ? <button onclick="showPage('login')" class="text-indigo-600 font-semibold">Se connecter</button>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE PAIEMENT -->
+  <div id="checkout" class="page">
+    <div class="min-h-screen bg-gray-50 py-12 px-6">
+      <div class="max-w-5xl mx-auto">
+        <div class="grid md:grid-cols-2 gap-8">
+          <!-- Formulaire -->
+          <div class="bg-white rounded-3xl shadow-xl p-8">
+            <h2 class="text-2xl font-black mb-6">Informations de paiement</h2>
+            
+            <form onsubmit="handlePayment(event)" class="space-y-4">
+              <div>
+                <label class="block text-sm font-semibold mb-2">Email</label>
+                <input type="email" required class="w-full px-4 py-3 border-2 rounded-xl focus:border-indigo-500 focus:outline-none" placeholder="jean@entreprise.fr">
+              </div>
+
+              <div>
+                <label class="block text-sm font-semibold mb-2">Numéro de carte</label>
+                <input type="text" required class="w-full px-4 py-3 border-2 rounded-xl focus:border-indigo-500 focus:outline-none" placeholder="4242 4242 4242 4242" maxlength="19">
+              </div>
+
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-sm font-semibold mb-2">Expiration</label>
+                  <input type="text" required class="w-full px-4 py-3 border-2 rounded-xl focus:border-indigo-500 focus:outline-none" placeholder="MM/AA" maxlength="5">
+                </div>
+                <div>
+                  <label class="block text-sm font-semibold mb-2">CVC</label>
+                  <input type="text" required class="w-full px-4 py-3 border-2 rounded-xl focus:border-indigo-500 focus:outline-none" placeholder="123" maxlength="3">
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-sm font-semibold mb-2">Code promo (optionnel)</label>
+                <input type="text" class="w-full px-4 py-3 border-2 rounded-xl focus:border-indigo-500 focus:outline-none" placeholder="PROMO2024">
+              </div>
+
+              <div class="bg-yellow-50 border-2 border-yellow-200 rounded-xl p-4 text-sm">
+                <p class="font-semibold text-yellow-800 mb-1">🎉 Essai gratuit 14 jours</p>
+                <p class="text-yellow-700">Vous ne serez débité qu'après la période d'essai. Annulation à tout moment.</p>
+              </div>
+
+              <button type="submit" class="w-full py-4 bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-xl font-bold text-lg hover:shadow-xl transition">
+                Démarrer l'essai gratuit
+              </button>
+
+              <p class="text-xs text-gray-500 text-center">
+                🔒 Paiement sécurisé par Stripe. Vos données sont chiffrées.
+              </p>
+            </form>
+          </div>
+
+          <!-- Récapitulatif -->
+          <div>
+            <div class="bg-white rounded-3xl shadow-xl p-8 sticky top-24">
+              <h3 class="text-xl font-bold mb-6">Récapitulatif</h3>
+              
+              <div class="bg-gradient-to-br from-indigo-50 to-purple-50 rounded-2xl p-6 mb-6">
+                <div class="flex justify-between items-start mb-4">
+                  <div>
+                    <div class="font-bold text-lg" id="planName">Plan Business</div>
+                    <div class="text-sm text-gray-600">Facturation mensuelle</div>
+                  </div>
+                  <div class="text-right">
+                    <div class="text-3xl font-black" id="planPrice">199€</div>
+                    <div class="text-sm text-gray-600">/mois</div>
+                  </div>
+                </div>
+                
+                <div class="space-y-2 text-sm">
+                  <div class="flex gap-2"><span class="text-green-600">✓</span> 2000 emails/mois</div>
+                  <div class="flex gap-2"><span class="text-green-600">✓</span> 5 boîtes email</div>
+                  <div class="flex gap-2"><span class="text-green-600">✓</span> Support prioritaire</div>
+                </div>
+              </div>
+
+              <div class="space-y-3 mb-6 text-sm">
+                <div class="flex justify-between">
+                  <span class="text-gray-600">Sous-total</span>
+                  <span class="font-semibold" id="subtotal">199,00€</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-gray-600">TVA (20%)</span>
+                  <span class="font-semibold" id="vat">39,80€</span>
+                </div>
+                <div class="border-t-2 pt-3 flex justify-between text-lg font-bold">
+                  <span>Total</span>
+                  <span id="total">238,80€</span>
+                </div>
+              </div>
+
+              <div class="bg-green-50 border-2 border-green-200 rounded-xl p-4 mb-6">
+                <p class="text-green-800 font-semibold text-sm">✨ Période d'essai gratuite</p>
+                <p class="text-green-700 text-xs mt-1">14 jours offerts. Premier prélèvement le <span class="font-semibold" id="billingDate"></span></p>
+              </div>
+
+              <div class="space-y-2 text-xs text-gray-500">
+                <p>✓ Annulation en 1 clic</p>
+                <p>✓ Remboursement sous 30 jours</p>
+                <p>✓ Facturation automatique</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE CONFIRMATION -->
+  <div id="success" class="page">
+    <div class="min-h-screen gradient-bg flex items-center justify-center px-6">
+      <div class="bg-white rounded-3xl shadow-2xl p-12 max-w-2xl text-center">
+        <div class="w-24 h-24 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+          <span class="text-6xl">🎉</span>
+        </div>
+        
+        <h1 class="text-4xl font-black mb-4">Bienvenue chez MailAI Pro !</h1>
+        <p class="text-xl text-gray-600 mb-8">Votre compte est créé. Configurons votre automatisation.</p>
+        
+        <div class="bg-gradient-to-br from-indigo-50 to-purple-50 rounded-2xl p-6 mb-8">
+          <h3 class="font-bold mb-4">Prochaines étapes :</h3>
+          <div class="space-y-3 text-left">
+            <div class="flex gap-3">
+              <span class="text-2xl">1️⃣</span>
+              <div>
+                <div class="font-semibold">Connectez votre email</div>
+                <div class="text-sm text-gray-600">Gmail ou Outlook en 10 secondes</div>
+              </div>
+            </div>
+            <div class="flex gap-3">
+              <span class="text-2xl">2️⃣</span>
+              <div>
+                <div class="font-semibold">Configurez votre entreprise</div>
+                <div class="text-sm text-gray-600">Personnalisez les réponses IA</div>
+              </div>
+            </div>
+            <div class="flex gap-3">
+              <span class="text-2xl">3️⃣</span>
+              <div>
+                <div class="font-semibold">Commencez à automatiser</div>
+                <div class="text-sm text-gray-600">L'IA traite vos emails immédiatement</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <button onclick="window.location.href='https://app.mailai-pro.com'" class="px-10 py-4 bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-xl font-bold text-lg hover-scale shadow-xl mb-4">
+          Accéder à mon dashboard →
+        </button>
+        
+        <p class="text-sm text-gray-600">
+          Un email de confirmation vous a été envoyé à <span class="font-semibold">jean@entreprise.fr</span>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // SYSTÈME DE NAVIGATION
+    let currentPlan = '';
+    let currentPrice = 0;
+
+    function showPage(pageId, plan = '', price = 0) {
+      // Cacher toutes les pages
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      
+      // Afficher la page demandée
+      document.getElementById(pageId).classList.add('active');
+      
+      // Scroll en haut
+      window.scrollTo(0, 0);
+      
+      // Si c'est la page checkout, mettre à jour les infos
+      if (pageId === 'checkout' && plan) {
+        currentPlan = plan;
+        currentPrice = price;
+        updateCheckoutSummary(plan, price);
+      }
+    }
+
+    function updateCheckoutSummary(plan, price) {
+      const planNames = {
+        'starter': 'Plan Starter',
+        'business': 'Plan Business',
+        'enterprise': 'Plan Enterprise'
+      };
+      
+      document.getElementById('planName').textContent = planNames[plan] || 'Plan Business';
+      document.getElementById('planPrice').textContent = price + '€';
+      document.getElementById('subtotal').textContent = price.toFixed(2) + '€';
+      
+      const vat = price * 0.20;
+      const total = price + vat;
+      
+      document.getElementById('vat').textContent = vat.toFixed(2) + '€';
+      document.getElementById('total').textContent = total.toFixed(2) + '€';
+      
+      // Date de facturation (14 jours après aujourd'hui)
+      const billingDate = new Date();
+      billingDate.setDate(billingDate.getDate() + 14);
+      const dateStr = billingDate.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+      document.getElementById('billingDate').textContent = dateStr;
+    }
+
+    function handleSignup(event) {
+      event.preventDefault();
+      
+      // Simulation d'inscription
+      const formData = new FormData(event.target);
+      const data = Object.fromEntries(formData);
+      
+      console.log('Inscription:', data);
+      
+      // Afficher message de succès
+      alert('✅ Compte créé avec succès ! Redirection vers la connexion email...');
+      
+      // Simuler la redirection vers l'app
+      setTimeout(() => {
+        showPage('success');
+      }, 1000);
+    }
+
+    function handlePayment(event) {
+      event.preventDefault();
+      
+      // Simulation de paiement
+      const button = event.target.querySelector('button[type="submit"]');
+      button.textContent = 'Traitement du paiement...';
+      button.disabled = true;
+      
+      setTimeout(() => {
+        console.log('Paiement traité pour:', currentPlan, currentPrice);
+        showPage('success');
+      }, 2000);
+    }
+
+    // PANNEAU ADMIN (CLÉ PROPRIÉTAIRE)
+    function toggleAdmin() {
+      const panel = document.getElementById('adminPanel');
+      panel.classList.toggle('active');
+    }
+
+    function verifyAdmin() {
+      const key = document.getElementById('adminKey').value;
+      const correctKey = 'MAILAI-PRO-2024-SECURE';
+      
+      if (key === correctKey) {
+        document.getElementById('adminLogin').style.display = 'none';
+        document.getElementById('adminControls').style.display = 'block';
+        alert('✅ Accès propriétaire activé !');
+      } else {
+        alert('❌ Clé d\'accès incorrecte');
+      }
+    }
+
+    function saveAdminChanges() {
+      const email = document.getElementById('contactEmail').value;
+      const phone = document.getElementById('contactPhone').value;
+      const company = document.getElementById('companyName').value;
+      
+      console.log('Modifications sauvegardées:', { email, phone, company });
+      alert('💾 Modifications sauvegardées avec succès !');
+      
+      // Ici tu pourrais mettre à jour le contenu de la page
+      // ou sauvegarder dans localStorage
+      localStorage.setItem('mailai_config', JSON.stringify({ email, phone, company }));
+    }
+
+    function exportWebsite() {
+      alert('📥 Téléchargement du code source...\n\nFonctionnalité disponible : Clic droit > "Enregistrer sous" sur cette page.');
+    }
+
+    // Charger les paramètres sauvegardés au démarrage
+    window.addEventListener('load', () => {
+      const savedConfig = localStorage.getItem('mailai_config');
+      if (savedConfig) {
+        const config = JSON.parse(savedConfig);
+        document.getElementById('contactEmail').value = config.email || '';
+        document.getElementById('contactPhone').value = config.phone || '';
+        document.getElementById('companyName').value = config.company || '';
+      }
+    });
+  </script>
+</body>
+</html>
